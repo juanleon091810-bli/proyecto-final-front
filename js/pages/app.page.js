@@ -76,7 +76,10 @@ function renderCuenta() {
 
   const nombre = el('span', {}, estado.usuario.nombre);
   const partes = [nombre];
-  if (estado.usuario.rol === 'admin') partes.push(el('span', { class: 'chip chip--en_progreso' }, 'Admin'));
+  if (estado.usuario.rol === 'admin') {
+  partes.push(el('span', { class: 'chip chip--en_progreso' }, 'Admin'));
+  partes.push(el('a', { class: 'boton boton--secundario boton--sm', href: 'admin.html' }, 'Usuarios'));
+}
   partes.push(el('button', { class: 'boton boton--secundario boton--sm', type: 'button', onclick: cerrarSesion }, 'Cerrar sesión'));
   $('cuenta').replaceChildren(...partes);
 }

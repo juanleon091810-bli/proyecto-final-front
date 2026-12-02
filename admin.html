@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archivador · Usuarios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="app">
+
+  <header class="barra">
+    <a class="marca" href="app.html">Archivador</a>
+    <p class="ruta">archivador / usuarios</p>
+    <div class="cuenta" id="cuenta"></div>
+  </header>
+
+  <main class="archivos archivos--admin">
+    <div class="herramientas">
+      <h1>Usuarios</h1>
+    </div>
+    <p class="nota">Aquí decides quién es administrador. El cambio se aplica cuando esa persona vuelva a iniciar sesión.</p>
+
+    <div class="usuarios-cabecera" aria-hidden="true">
+      <span>Nombre y correo</span><span>Rol</span><span>Registro</span>
+    </div>
+    <ul class="lista" id="lista-usuarios"></ul>
+  </main>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <script type="module" src="js/pages/admin.page.js"></script>
+</body>
+</html>

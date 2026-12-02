@@ -45,3 +45,32 @@ export function estadoCarga(boton, textoCarga) {
     boton.textContent = textoOriginal;
   };
 }
+
+// Crea elementos con textContent (nunca innerHTML): los textos los escribe el usuario
+export function el(etiqueta, propiedades = {}, ...hijos) {
+  const nodo = document.createElement(etiqueta);
+  for (const [clave, valor] of Object.entries(propiedades)) {
+    if (clave === 'class') nodo.className = valor;
+    else if (clave.startsWith('on')) nodo.addEventListener(clave.slice(2), valor);
+    else nodo.setAttribute(clave, valor);
+  }
+  nodo.append(...hijos);
+  return nodo;
+}
+
+export function fecha(iso) {
+  const f = new Date(iso);
+  return Number.isNaN(f.getTime())
+    ? '—'
+    : f.toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+// Muestra un aviso breve en el elemento #toast de la página
+let temporizador;
+export function avisar(mensaje) {
+  const toast = document.getElementById('toast');
+  toast.textContent = mensaje;
+  toast.hidden = false;
+  clearTimeout(temporizador);
+  temporizador = setTimeout(() => { toast.hidden = true; }, 4000);
+}
