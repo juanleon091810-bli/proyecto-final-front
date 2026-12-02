@@ -1,0 +1,134 @@
+/* Tokens: el tema claro u oscuro sigue el del sistema, sin guardar nada en localStorage */
+:root {
+  --fondo: #EDF0F6;
+  --superficie: #FFFFFF;
+  --superficie-2: #F5F7FB;
+  --tinta: #1B2433;
+  --tinta-suave: #5B677D;
+  --borde: #D8DEEA;
+  --acento: #2F5BEA;
+  --acento-tinta: #FFFFFF;
+  --carpeta: #F2B84B;
+  --peligro: #B3261E;
+  --peligro-fondo: #FDECEA;
+
+  --radio: 10px;
+  --fuente: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0F131C;
+    --superficie: #171C28;
+    --superficie-2: #1D2332;
+    --tinta: #E8ECF4;
+    --tinta-suave: #9AA6BC;
+    --borde: #2B3348;
+    --acento: #7C9CFF;
+    --acento-tinta: #0F131C;
+    --carpeta: #E9B04A;
+    --peligro: #FF8A80;
+    --peligro-fondo: #3A1E1E;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--fondo);
+}
+
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+
+a { color: var(--acento); }
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+/* Botones */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.boton--primario {
+  color: var(--acento-tinta);
+  background: var(--acento);
+}
+
+.boton--primario:hover { filter: brightness(1.08); }
+
+.boton:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+/* Campos de formulario */
+.campo { margin-bottom: 0.75rem; }
+
+.campo label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font: inherit;
+  color: var(--tinta);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.campo input[aria-invalid="true"] { border-color: var(--peligro); }
+
+.campo__ayuda {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+/* Reserva una línea para que el formulario no salte al aparecer un error */
+.campo__error {
+  min-height: 1.3rem;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--peligro);
+}
+
+.alerta {
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.9rem;
+  color: var(--peligro);
+  background: var(--peligro-fondo);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

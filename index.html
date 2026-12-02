@@ -1,5 +1,98 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><title>Prueba</title></head>
-<body><h1>Front en construcción</h1></body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archivador · Iniciar sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <main class="auth">
+
+    <section class="intro" aria-label="Presentación">
+      <p class="marca">Archivador</p>
+      <h1>Tus tareas, ordenadas como archivos.</h1>
+      <p class="intro__texto">Cada estado es una carpeta. Abre una tarea para ver su detalle, arrástrala a otra carpeta para cambiarla de estado.</p>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock__ruta">archivador / pendientes</div>
+        <div class="mock__cuerpo">
+          <ul class="mock__carpetas">
+            <li class="activa"><span class="icono-carpeta"></span>Pendientes<b>3</b></li>
+            <li><span class="icono-carpeta"></span>En progreso<b>2</b></li>
+            <li><span class="icono-carpeta"></span>Completadas<b>5</b></li>
+          </ul>
+          <ul class="mock__archivos">
+            <li><span class="icono-archivo"></span>Estudiar Express</li>
+            <li class="seleccionado"><span class="icono-archivo"></span>Entregar proyecto final</li>
+            <li><span class="icono-archivo"></span>Preparar exposición</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Acceso">
+      <div class="tarjeta">
+        <div class="pestanas" role="tablist" aria-label="Acceso a la cuenta">
+          <button type="button" role="tab" id="tab-login" data-tab="login" aria-selected="true" aria-controls="form-login">Iniciar sesión</button>
+          <button type="button" role="tab" id="tab-registro" data-tab="registro" aria-selected="false" tabindex="-1" aria-controls="form-registro">Crear cuenta</button>
+        </div>
+
+        <!-- Inicio de sesión -->
+        <form id="form-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <p class="alerta" data-alerta hidden role="alert"></p>
+
+          <div class="campo">
+            <label for="login-email">Correo</label>
+            <input id="login-email" name="email" type="email" autocomplete="email">
+            <p class="campo__error" data-error="email" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="login-password">Contraseña</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password">
+            <p class="campo__error" data-error="password" role="alert"></p>
+          </div>
+
+          <button class="boton boton--primario" type="submit">Iniciar sesión</button>
+        </form>
+
+        <!-- Registro -->
+        <form id="form-registro" role="tabpanel" aria-labelledby="tab-registro" novalidate hidden>
+          <p class="alerta" data-alerta hidden role="alert"></p>
+
+          <div class="campo">
+            <label for="registro-nombre">Nombre</label>
+            <input id="registro-nombre" name="nombre" type="text" autocomplete="name">
+            <p class="campo__error" data-error="nombre" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="registro-email">Correo</label>
+            <input id="registro-email" name="email" type="email" autocomplete="email">
+            <p class="campo__error" data-error="email" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="registro-password">Contraseña</label>
+            <input id="registro-password" name="password" type="password" autocomplete="new-password" aria-describedby="ayuda-password">
+            <p class="campo__ayuda" id="ayuda-password">Mínimo 6 caracteres.</p>
+            <p class="campo__error" data-error="password" role="alert"></p>
+          </div>
+
+          <button class="boton boton--primario" type="submit">Crear cuenta</button>
+        </form>
+
+        <p class="vista-previa">¿Solamente estás de paso? ¡No te preocupes! <a href="app.html">Abrir vista previa</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/pages/auth.page.js"></script>
+</body>
 </html>
